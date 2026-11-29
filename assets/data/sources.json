@@ -1,0 +1,74 @@
+[
+  {
+    "id": "hn-llm-agent",
+    "title": "Hacker News — LLM / Agent",
+    "url": "https://hnrss.org/newest?q=LLM+OR+agent+OR+RAG",
+    "domain": "news.ycombinator.com",
+    "language": "en",
+    "category": "aiAgent"
+  },
+  {
+    "id": "openai-news",
+    "title": "OpenAI News",
+    "url": "https://openai.com/blog/rss.xml",
+    "domain": "openai.com",
+    "language": "en",
+    "category": "aiAgent"
+  },
+  {
+    "id": "google-ai-blog",
+    "title": "Google AI Blog",
+    "url": "https://blog.google/technology/ai/rss/",
+    "domain": "blog.google",
+    "language": "en",
+    "category": "aiAgent"
+  },
+  {
+    "id": "ieee-spectrum-power",
+    "title": "IEEE Spectrum — Energy/Power",
+    "url": "https://spectrum.ieee.org/feeds/topic/energy.rss",
+    "domain": "spectrum.ieee.org",
+    "language": "en",
+    "category": "powerProtection"
+  },
+  {
+    "id": "tdworld-distribution",
+    "title": "TDWorld Distribution",
+    "url": "https://www.tdworld.com/rss.xml",
+    "domain": "tdworld.com",
+    "language": "en",
+    "category": "powerProtection"
+  },
+  {
+    "id": "power-eng",
+    "title": "Power Engineering",
+    "url": "https://www.powereng.com/feed/",
+    "domain": "powereng.com",
+    "language": "en",
+    "category": "powerProtection"
+  },
+  {
+    "id": "bbc-world",
+    "title": "BBC World",
+    "url": "http://feeds.bbci.co.uk/news/world/rss.xml",
+    "domain": "bbc.co.uk",
+    "language": "en",
+    "category": "worldPolitics"
+  },
+  {
+    "id": "reuters-world",
+    "title": "Reuters World",
+    "url": "https://www.reutersagency.com/feed/?taxonomy=best-topics&post_type=best",
+    "domain": "reuters.com",
+    "language": "en",
+    "category": "worldPolitics"
+  },
+  {
+    "id": "aljazeera-all",
+    "title": "Al Jazeera",
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "domain": "aljazeera.com",
+    "language": "en",
+    "category": "worldPolitics"
+  }
+]
