@@ -1,65 +1,162 @@
 [
   {
-    "id": "hn-llm-agent",
-    "title": "Hacker News — LLM / Agent",
-    "url": "https://hnrss.org/newest?q=LLM+OR+agent+OR+RAG",
-    "domain": "news.ycombinator.com",
+    "id": "hf-daily-papers",
+    "title": "Hugging Face · Daily Papers",
+    "url": "https://huggingface.co/api/daily_papers",
+    "domain": "huggingface.co",
+    "language": "en",
+    "category": "aiAgent",
+    "format": "json"
+  },
+  {
+    "id": "hf-blog",
+    "title": "Hugging Face · 模型评测与工程",
+    "url": "https://huggingface.co/blog/feed.xml",
+    "domain": "huggingface.co",
     "language": "en",
     "category": "aiAgent"
   },
   {
-    "id": "openai-news",
-    "title": "OpenAI News",
-    "url": "https://openai.com/blog/rss.xml",
-    "domain": "openai.com",
+    "id": "spaces-ac",
+    "title": "科学空间 · 苏剑林",
+    "url": "https://spaces.ac.cn/feed",
+    "domain": "spaces.ac.cn",
+    "language": "zh",
+    "category": "aiAgent"
+  },
+  {
+    "id": "baoyu-tech",
+    "title": "宝玉 · AI 论文与工程精译",
+    "url": "https://s.baoyu.io/feed.xml",
+    "domain": "baoyu.io",
+    "language": "zh",
+    "category": "aiAgent"
+  },
+  {
+    "id": "arxiv-cs-ai",
+    "title": "arXiv · cs.AI",
+    "url": "https://rss.arxiv.org/rss/cs.AI",
+    "domain": "arxiv.org",
     "language": "en",
     "category": "aiAgent"
   },
   {
-    "id": "google-ai-blog",
-    "title": "Google AI Blog",
-    "url": "https://blog.google/technology/ai/rss/",
-    "domain": "blog.google",
+    "id": "arxiv-cs-lg",
+    "title": "arXiv · cs.LG",
+    "url": "https://rss.arxiv.org/rss/cs.LG",
+    "domain": "arxiv.org",
     "language": "en",
     "category": "aiAgent"
+  },
+  {
+    "id": "arxiv-cs-cl",
+    "title": "arXiv · cs.CL",
+    "url": "https://rss.arxiv.org/rss/cs.CL",
+    "domain": "arxiv.org",
+    "language": "en",
+    "category": "aiAgent"
+  },
+  {
+    "id": "lilian-weng",
+    "title": "Lil'Log · 深度综述",
+    "url": "https://lilianweng.github.io/index.xml",
+    "domain": "lilianweng.github.io",
+    "language": "en",
+    "category": "aiAgent"
+  },
+  {
+    "id": "raschka-ai",
+    "title": "Ahead of AI · 模型评测",
+    "url": "https://magazine.sebastianraschka.com/feed",
+    "domain": "sebastianraschka.com",
+    "language": "en",
+    "category": "aiAgent"
+  },
+  {
+    "id": "pytorch-blog",
+    "title": "PyTorch · Engineering",
+    "url": "https://pytorch.org/blog/feed.xml",
+    "domain": "pytorch.org",
+    "language": "en",
+    "category": "aiAgent"
+  },
+  {
+    "id": "google-research",
+    "title": "Google Research",
+    "url": "https://research.google/blog/rss/",
+    "domain": "research.google",
+    "language": "en",
+    "category": "aiAgent"
+  },
+  {
+    "id": "arxiv-eess-sy",
+    "title": "arXiv · eess.SY 系统与控制",
+    "url": "https://rss.arxiv.org/rss/eess.SY",
+    "domain": "arxiv.org",
+    "language": "en",
+    "category": "powerProtection"
+  },
+  {
+    "id": "arxiv-eess-sp",
+    "title": "arXiv · eess.SP 信号处理",
+    "url": "https://rss.arxiv.org/rss/eess.SP",
+    "domain": "arxiv.org",
+    "language": "en",
+    "category": "powerProtection"
+  },
+  {
+    "id": "nature-eee",
+    "title": "Nature · 电气与电子工程",
+    "url": "https://www.nature.com/subjects/electrical-and-electronic-engineering.rss",
+    "domain": "nature.com",
+    "language": "en",
+    "category": "powerProtection"
+  },
+  {
+    "id": "nature-energy",
+    "title": "Nature · 能源科学与技术",
+    "url": "https://www.nature.com/subjects/energy-science-and-technology.rss",
+    "domain": "nature.com",
+    "language": "en",
+    "category": "powerProtection"
   },
   {
     "id": "ieee-spectrum-power",
-    "title": "IEEE Spectrum — Energy/Power",
+    "title": "IEEE Spectrum · Energy",
     "url": "https://spectrum.ieee.org/feeds/topic/energy.rss",
     "domain": "spectrum.ieee.org",
     "language": "en",
     "category": "powerProtection"
   },
   {
-    "id": "tdworld-distribution",
-    "title": "TDWorld Distribution",
-    "url": "https://www.tdworld.com/rss.xml",
-    "domain": "tdworld.com",
-    "language": "en",
-    "category": "powerProtection"
+    "id": "zaobao-zh",
+    "title": "联合早报",
+    "url": "https://feedx.net/rss/zaobao.xml",
+    "domain": "zaobao.com",
+    "language": "zh",
+    "category": "worldPolitics"
   },
   {
-    "id": "power-eng",
-    "title": "Power Engineering",
-    "url": "https://www.powereng.com/feed/",
-    "domain": "powereng.com",
-    "language": "en",
-    "category": "powerProtection"
+    "id": "nytimes-zh",
+    "title": "纽约时报中文网",
+    "url": "https://cn.nytimes.com/rss/",
+    "domain": "cn.nytimes.com",
+    "language": "zh",
+    "category": "worldPolitics"
+  },
+  {
+    "id": "dw-zh",
+    "title": "德国之声中文",
+    "url": "https://rss.dw.com/xml/rss-chi-all",
+    "domain": "dw.com",
+    "language": "zh",
+    "category": "worldPolitics"
   },
   {
     "id": "bbc-world",
     "title": "BBC World",
     "url": "http://feeds.bbci.co.uk/news/world/rss.xml",
     "domain": "bbc.co.uk",
-    "language": "en",
-    "category": "worldPolitics"
-  },
-  {
-    "id": "reuters-world",
-    "title": "Reuters World",
-    "url": "https://www.reutersagency.com/feed/?taxonomy=best-topics&post_type=best",
-    "domain": "reuters.com",
     "language": "en",
     "category": "worldPolitics"
   },

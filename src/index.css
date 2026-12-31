@@ -1,0 +1,1048 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-active-sans: "DM Sans", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-active-display: "DM Sans", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-active-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme {
+  --color-accent: #1db954;
+  --color-accent-hover: #1ed760;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-active-sans);
+    min-height: 100%;
+    color: #0b1120;
+    background-color: #f3f5f8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark body {
+    color: #f5f5f5;
+    background-color: #0e0f11;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-active-code);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.feed-row-virtual {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 180px;
+}
+
+/* Spotify Deep Charcoal × Liquid Glass Canvas */
+.ambient-canvas {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(50% 42% at 10% 0%, rgba(29, 185, 84, 0.08) 0%, rgba(29, 185, 84, 0) 68%),
+    radial-gradient(46% 38% at 92% 4%, rgba(79, 70, 229, 0.07) 0%, rgba(79, 70, 229, 0) 66%),
+    linear-gradient(180deg, #f7f8fa 0%, #eff2f6 60%, #f5f7fa 100%);
+  background-attachment: fixed;
+}
+
+.dark .ambient-canvas {
+  background:
+    radial-gradient(52% 38% at 12% 0%, rgba(29, 185, 84, 0.14) 0%, rgba(29, 185, 84, 0) 64%),
+    radial-gradient(44% 36% at 88% 2%, rgba(79, 70, 229, 0.14) 0%, rgba(79, 70, 229, 0) 64%),
+    linear-gradient(180deg, #16181c 0%, #121212 36%, #0c0d0f 100%);
+  background-attachment: fixed;
+}
+
+/* Primary Liquid Glass sheet */
+.glass-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(249, 250, 252, 0.78) 100%
+  );
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    0 14px 34px -18px rgba(15, 23, 42, 0.14);
+}
+
+.dark .glass-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 30, 34, 0.86) 0%,
+    rgba(20, 21, 24, 0.82) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 18px 42px -18px rgba(0, 0, 0, 0.72);
+}
+
+/* Floating Liquid Glass navigation capsule */
+.glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(245, 247, 250, 0.76) 100%
+  );
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
+    0 10px 28px -12px rgba(15, 23, 42, 0.16);
+}
+
+.dark .glass-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(32, 34, 38, 0.88) 0%,
+    rgba(18, 19, 22, 0.86) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 14px 36px -12px rgba(0, 0, 0, 0.82);
+}
+
+/* Active lens inside floating segmented nav / filter */
+.glass-lens {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(232, 248, 239, 0.94) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 1),
+    0 2px 10px -2px rgba(29, 185, 84, 0.22),
+    0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.dark .glass-lens {
+  background: linear-gradient(
+    135deg,
+    rgba(29, 185, 84, 0.26) 0%,
+    rgba(30, 215, 96, 0.14) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 3px 12px -2px rgba(0, 0, 0, 0.5);
+}
+
+/* Subtle tactile secondary glass button */
+.glass-control {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-control:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(29, 185, 84, 0.32);
+}
+
+.glass-control:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+.dark .glass-control {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.dark .glass-control:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(30, 215, 96, 0.35);
+}
+
+/* Spotify × Windows Phone Live Tile card surface */
+.glass-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(246, 248, 251, 0.8) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
+    0 6px 18px -12px rgba(15, 23, 42, 0.14);
+  transform-origin: center center;
+  transition:
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.98);
+  border-color: rgba(29, 185, 84, 0.3);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 1),
+    0 12px 26px -14px rgba(15, 23, 42, 0.18);
+}
+
+.glass-card:active {
+  transform: perspective(640px) rotateX(1.8deg) scale(0.972);
+}
+
+.dark .glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 30, 34, 0.88) 0%,
+    rgba(22, 23, 26, 0.84) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 8px 22px -14px rgba(0, 0, 0, 0.65);
+}
+
+.dark .glass-card:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(39, 42, 48, 0.95) 0%,
+    rgba(30, 32, 36, 0.92) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 14px 30px -14px rgba(0, 0, 0, 0.78);
+}
+
+/* Windows Phone Live Tile × Liquid Glass translucent pane */
+.wp-glass-pane {
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.72),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.35);
+}
+
+.dark .wp-glass-pane {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.wp-glass-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.08) 38%,
+    rgba(255, 255, 255, 0) 64%
+  );
+}
+
+.dark .wp-glass-sheen {
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 40%,
+    rgba(255, 255, 255, 0) 65%
+  );
+}
+
+/* Genuine Windows Phone Live Tile 3D Flip + Peek-Slide + Living Sheen */
+.wp-tile-stage {
+  perspective: 920px;
+}
+
+.wp-tile-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 740ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.wp-tile-flipper.is-flipped {
+  transform: rotateX(180deg);
+}
+
+.wp-tile-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.wp-tile-back {
+  transform: rotateX(180deg);
+}
+
+.wp-tile-peek-drawer {
+  position: absolute;
+  inset: 0;
+  transform: translateY(102%);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.wp-tile-peek-drawer.is-peeking {
+  transform: translateY(0%);
+}
+
+@keyframes wpSheenGlide {
+  0%, 72% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  94% {
+    transform: translateX(240%) skewX(-20deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.wp-live-sheen-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 48%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: wpSheenGlide 7.5s ease-in-out infinite;
+}
+
+.dark .wp-live-sheen-sweep {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+@keyframes wpKenBurns {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-1%, -0.8%, 0);
+  }
+}
+
+.wp-tile-drift {
+  animation: wpKenBurns 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.wp-tile-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .wp-tile-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+}
+
+/* Metro × Liquid Glass chroma tones (flat translucent washes, zero skeuomorphism) */
+.wp-tone-indigo {
+  background: linear-gradient(140deg, rgba(99, 102, 241, 0.24) 0%, rgba(56, 189, 248, 0.12) 100%);
+}
+.dark .wp-tone-indigo {
+  background: linear-gradient(140deg, rgba(79, 70, 229, 0.42) 0%, rgba(14, 165, 233, 0.18) 100%);
+}
+
+.wp-tone-cobalt {
+  background: linear-gradient(140deg, rgba(59, 130, 246, 0.24) 0%, rgba(99, 102, 241, 0.11) 100%);
+}
+.dark .wp-tone-cobalt {
+  background: linear-gradient(140deg, rgba(37, 99, 235, 0.42) 0%, rgba(79, 70, 229, 0.18) 100%);
+}
+
+.wp-tone-violet {
+  background: linear-gradient(140deg, rgba(139, 92, 246, 0.22) 0%, rgba(59, 130, 246, 0.11) 100%);
+}
+.dark .wp-tone-violet {
+  background: linear-gradient(140deg, rgba(124, 58, 237, 0.4) 0%, rgba(59, 130, 246, 0.18) 100%);
+}
+
+.wp-tone-sky {
+  background: linear-gradient(140deg, rgba(14, 165, 233, 0.24) 0%, rgba(45, 212, 191, 0.11) 100%);
+}
+.dark .wp-tone-sky {
+  background: linear-gradient(140deg, rgba(2, 132, 199, 0.42) 0%, rgba(20, 184, 166, 0.18) 100%);
+}
+
+.wp-tone-cyan {
+  background: linear-gradient(140deg, rgba(6, 182, 212, 0.24) 0%, rgba(59, 130, 246, 0.1) 100%);
+}
+.dark .wp-tone-cyan {
+  background: linear-gradient(140deg, rgba(8, 145, 178, 0.42) 0%, rgba(56, 189, 248, 0.16) 100%);
+}
+
+.wp-tone-teal {
+  background: linear-gradient(140deg, rgba(20, 184, 166, 0.24) 0%, rgba(6, 182, 212, 0.12) 100%);
+}
+.dark .wp-tone-teal {
+  background: linear-gradient(140deg, rgba(13, 148, 136, 0.44) 0%, rgba(6, 182, 212, 0.18) 100%);
+}
+
+.wp-tone-emerald {
+  background: linear-gradient(140deg, rgba(16, 185, 129, 0.22) 0%, rgba(20, 184, 166, 0.11) 100%);
+}
+.dark .wp-tone-emerald {
+  background: linear-gradient(140deg, rgba(5, 150, 105, 0.42) 0%, rgba(13, 148, 136, 0.18) 100%);
+}
+
+.wp-tone-amber {
+  background: linear-gradient(140deg, rgba(245, 158, 11, 0.22) 0%, rgba(249, 115, 22, 0.1) 100%);
+}
+.dark .wp-tone-amber {
+  background: linear-gradient(140deg, rgba(217, 119, 6, 0.36) 0%, rgba(194, 65, 12, 0.16) 100%);
+}
+
+.wp-tone-copper {
+  background: linear-gradient(140deg, rgba(234, 88, 12, 0.2) 0%, rgba(245, 158, 11, 0.11) 100%);
+}
+.dark .wp-tone-copper {
+  background: linear-gradient(140deg, rgba(194, 65, 12, 0.38) 0%, rgba(217, 119, 6, 0.16) 100%);
+}
+
+.wp-tone-rose {
+  background: linear-gradient(140deg, rgba(244, 63, 94, 0.2) 0%, rgba(249, 115, 22, 0.09) 100%);
+}
+.dark .wp-tone-rose {
+  background: linear-gradient(140deg, rgba(225, 29, 72, 0.34) 0%, rgba(249, 115, 22, 0.14) 100%);
+}
+
+.wp-tone-slate {
+  background: linear-gradient(140deg, rgba(100, 116, 139, 0.22) 0%, rgba(148, 163, 184, 0.1) 100%);
+}
+.dark .wp-tone-slate {
+  background: linear-gradient(140deg, rgba(71, 85, 105, 0.44) 0%, rgba(100, 116, 139, 0.18) 100%);
+}
+
+/* Safe-area spacing for mobile bottom tab dock */
+.bottom-dock-offset {
+  bottom: max(0.875rem, env(safe-area-inset-bottom));
+}
+
+.pb-dock-safe {
+  padding-bottom: calc(6.25rem + env(safe-area-inset-bottom));
+}
+
+/* Gentle glass view entrance */
+@keyframes glassEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-glass-enter {
+  animation: glassEnter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle loading shimmer */
+@keyframes glassShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.glass-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.12) 25%,
+    rgba(148, 163, 184, 0.24) 50%,
+    rgba(148, 163, 184, 0.12) 75%
+  );
+  background-size: 200% 100%;
+  animation: glassShimmer 1.6s ease-in-out infinite;
+}
+
+.dark .glass-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.08) 25%,
+    rgba(148, 163, 184, 0.18) 50%,
+    rgba(148, 163, 184, 0.08) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* Editorial display font follows selected Chinese/English pairing */
+.font-serif-editorial {
+  font-family: var(--font-active-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile range slider */
+.glass-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.1);
+  outline: none;
+}
+
+.dark .glass-range {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.glass-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 6px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+.glass-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+}
+
+/* Code block Liquid Glass shell & syntax highlighting (Light + Dark) */
+.code-block-shell {
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.dark .code-block-shell {
+  background: rgba(10, 15, 26, 0.78);
+}
+
+.code-block-header {
+  background: rgba(241, 245, 249, 0.85);
+}
+
+.dark .code-block-header {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Highlight.js tokens: crisp GitHub-inspired Light */
+.hljs {
+  color: #24292e;
+  background: transparent;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #6a737d;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #cf222e;
+  font-weight: 500;
+}
+.hljs-literal,
+.hljs-number,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr {
+  color: #0550ae;
+}
+.hljs-string,
+.hljs-doctag {
+  color: #0a3069;
+}
+.hljs-title,
+.hljs-section,
+.hljs-selector-id {
+  color: #8250df;
+  font-weight: 500;
+}
+.hljs-type,
+.hljs-class .hljs-title {
+  color: #953800;
+}
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-attribute {
+  color: #0550ae;
+}
+.hljs-addition {
+  color: #116329;
+  background-color: #dafbe1;
+}
+.hljs-deletion {
+  color: #82071e;
+  background-color: #ffebe9;
+}
+
+/* Highlight.js tokens: refined muted Dark */
+.dark .hljs {
+  color: #dbe4f0;
+}
+.dark .hljs-comment,
+.dark .hljs-quote {
+  color: #7c8ca3;
+}
+.dark .hljs-keyword,
+.dark .hljs-selector-tag,
+.dark .hljs-subst {
+  color: #ff8b94;
+}
+.dark .hljs-literal,
+.dark .hljs-number,
+.dark .hljs-variable,
+.dark .hljs-template-variable,
+.dark .hljs-tag .hljs-attr {
+  color: #79c0ff;
+}
+.dark .hljs-string,
+.dark .hljs-doctag {
+  color: #a5d6ff;
+}
+.dark .hljs-title,
+.dark .hljs-section,
+.dark .hljs-selector-id {
+  color: #d2a8ff;
+}
+.dark .hljs-type,
+.dark .hljs-class .hljs-title {
+  color: #ffa657;
+}
+.dark .hljs-built_in,
+.dark .hljs-builtin-name,
+.dark .hljs-attribute {
+  color: #79c0ff;
+}
+.dark .hljs-addition {
+  color: #7ee787;
+  background-color: rgba(46, 160, 67, 0.16);
+}
+.dark .hljs-deletion {
+  color: #ffa198;
+  background-color: rgba(248, 81, 73, 0.16);
+}
+
+/* Refined Markdown prose with LaTeX & GFM table support */
+.markdown-note {
+  line-height: 1.76;
+  color: #1e293b;
+  overflow-wrap: break-word;
+}
+
+.dark .markdown-note {
+  color: #e2e8f0;
+}
+
+.markdown-note > *:first-child {
+  margin-top: 0;
+}
+
+.markdown-note > *:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-note p {
+  margin: 0.6rem 0;
+}
+
+.markdown-note h1,
+.markdown-note h2,
+.markdown-note h3 {
+  font-weight: 600;
+  color: #0f172a;
+  margin: 1rem 0 0.45rem;
+}
+
+.dark .markdown-note h1,
+.dark .markdown-note h2,
+.dark .markdown-note h3 {
+  color: #f8fafc;
+}
+
+.markdown-note h1 {
+  font-size: 1.25rem;
+}
+
+.markdown-note h2 {
+  font-size: 1.1rem;
+}
+
+.markdown-note h3 {
+  font-size: 1rem;
+}
+
+.markdown-note ul,
+.markdown-note ol {
+  margin: 0.45rem 0;
+  padding-left: 1.4rem;
+}
+
+.markdown-note ul {
+  list-style-type: disc;
+}
+
+.markdown-note ol {
+  list-style-type: decimal;
+}
+
+.markdown-note li {
+  margin: 0.25rem 0;
+}
+
+.markdown-note strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.dark .markdown-note strong {
+  color: #f8fafc;
+}
+
+.markdown-note :not(pre) > code {
+  font-family: var(--font-active-code);
+  font-size: 0.86em;
+  background-color: rgba(15, 23, 42, 0.06);
+  padding: 0.12rem 0.4rem;
+  border-radius: 0.375rem;
+}
+
+.dark .markdown-note :not(pre) > code {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.markdown-note blockquote {
+  color: #475569;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  padding: 0.55rem 0;
+  margin: 0.75rem 0;
+  font-style: italic;
+}
+
+.dark .markdown-note blockquote {
+  color: #94a3b8;
+  border-top-color: rgba(255, 255, 255, 0.12);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.markdown-note a {
+  color: #4f46e5;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .markdown-note a {
+  color: #38bdf8;
+}
+
+.markdown-note hr {
+  border: 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+  margin: 0.9rem 0;
+}
+
+.dark .markdown-note hr {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.markdown-note table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.markdown-note th,
+.markdown-note td {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.dark .markdown-note th,
+.dark .markdown-note td {
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+.markdown-note th {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.dark .markdown-note th {
+  color: #f8fafc;
+}
+
+/* KaTeX math display containment */
+.markdown-note .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.55rem 0.25rem;
+  margin: 0.75rem 0;
+}
+
+.markdown-note .katex {
+  font-size: 1.05em;
+}
+
+/* ============================================================
+   Liquid Glass Digital Broadsheet (拟真电子报刊精排样式)
+   Preserves existing Liquid Glass translucent palette & themes
+   ============================================================ */
+
+.broadsheet-double-rule {
+  height: 5px;
+  border-top: 1.5px solid rgba(15, 23, 42, 0.22);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+.dark .broadsheet-double-rule {
+  border-top-color: rgba(255, 255, 255, 0.28);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.broadsheet-rule-thin {
+  border-top: 1px solid rgba(15, 23, 42, 0.11);
+}
+
+.dark .broadsheet-rule-thin {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Subtle glass paper sheet sheen: crisp optical edge + delicate refraction */
+.broadsheet-sheet {
+  position: relative;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(99, 102, 241, 0.03) 0%,
+      rgba(255, 255, 255, 0) 10%,
+      rgba(255, 255, 255, 0) 90%,
+      rgba(14, 165, 233, 0.03) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(247, 250, 255, 0.74) 100%
+    );
+}
+
+.dark .broadsheet-sheet {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(99, 102, 241, 0.06) 0%,
+      rgba(255, 255, 255, 0) 10%,
+      rgba(255, 255, 255, 0) 90%,
+      rgba(20, 184, 166, 0.05) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(19, 28, 48, 0.84) 0%,
+      rgba(11, 18, 32, 0.74) 100%
+    );
+}
+
+/* Authentic e-paper typography cadence */
+.broadsheet-prose .markdown-note {
+  text-align: justify;
+  text-justify: inter-ideograph;
+  line-height: 1.88;
+  letter-spacing: 0.01em;
+}
+
+.broadsheet-prose .markdown-note p {
+  margin: 0.95em 0;
+}
+
+.broadsheet-prose .markdown-note h1,
+.broadsheet-prose .markdown-note h2,
+.broadsheet-prose .markdown-note h3 {
+  font-family: var(--font-active-display);
+  text-align: left;
+  letter-spacing: -0.01em;
+  line-height: 1.38;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.broadsheet-prose .markdown-note h2 {
+  font-size: 1.28em;
+  margin-top: 1.65em;
+  margin-bottom: 0.55em;
+  padding-top: 0.85em;
+  border-top: 1px solid rgba(15, 23, 42, 0.09);
+}
+
+.dark .broadsheet-prose .markdown-note h2 {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.broadsheet-prose .markdown-note h3 {
+  font-size: 1.1em;
+  margin-top: 1.35em;
+  margin-bottom: 0.4em;
+}
+
+/* Classic newspaper pull-quote style (no thick left border) */
+.broadsheet-prose .markdown-note blockquote {
+  font-family: var(--font-active-display);
+  font-style: normal;
+  font-size: 1.06em;
+  line-height: 1.75;
+  text-align: left;
+  color: #334155;
+  margin: 1.4em 0;
+  padding: 0.9em 0.6em;
+  border-top: 1.5px solid rgba(15, 23, 42, 0.16);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.12);
+  break-inside: avoid;
+}
+
+.dark .broadsheet-prose .markdown-note blockquote {
+  color: #cbd5e1;
+  border-top-color: rgba(255, 255, 255, 0.22);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.broadsheet-prose .markdown-note blockquote p {
+  margin: 0.35em 0;
+}
+
+/* Newspaper lead drop cap for opening paragraph (works cleanly for CJK & Latin) */
+.broadsheet-dropcap .markdown-note > p:first-of-type::first-letter {
+  font-family: var(--font-active-display);
+  font-weight: 700;
+  font-size: 2.95em;
+  line-height: 0.95;
+  float: left;
+  margin: 0.06em 0.18em 0 0;
+  padding: 0.02em 0.06em;
+  color: #0f172a;
+}
+
+.dark .broadsheet-dropcap .markdown-note > p:first-of-type::first-letter {
+  color: #f8fafc;
+}
+
+/* Keep figures, code blocks, tables, and formulas unbroken in multi-column spreads */
+.broadsheet-prose .markdown-note .code-block-shell,
+.broadsheet-prose .markdown-note .katex-display,
+.broadsheet-prose .markdown-note table,
+.broadsheet-prose .markdown-note img,
+.broadsheet-prose .markdown-note li {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Crisp 2-column broadsheet spread on desktop */
+@media (min-width: 900px) {
+  .broadsheet-columns .markdown-note {
+    column-count: 2;
+    column-gap: 2.75rem;
+    column-rule: 1px solid rgba(15, 23, 42, 0.1);
+  }
+
+  .dark .broadsheet-columns .markdown-note {
+    column-rule-color: rgba(255, 255, 255, 0.11);
+  }
+
+  .broadsheet-columns .markdown-note .code-block-shell,
+  .broadsheet-columns .markdown-note table,
+  .broadsheet-columns .markdown-note .katex-display {
+    column-span: all;
+  }
+
+  .broadsheet-columns .markdown-note h2 {
+    margin-top: 1.25em;
+  }
+}
+
+/* Subtle newspaper plate framing for article photography */
+.broadsheet-plate-img {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.25);
+}
+
+.dark .broadsheet-plate-img {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

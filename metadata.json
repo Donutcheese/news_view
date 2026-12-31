@@ -1,0 +1,5 @@
+{
+  "name": "News view",
+  "description": "本地优先轻量资讯客户端：RSS 聚合、可解释加权排序与 Markdown 笔记库。",
+  "requestFramePermissions": []
+}
